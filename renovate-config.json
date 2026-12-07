@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Shared Renovate pacing. Extend it after config:recommended with github>naviteq-ltd/.github:renovate-config.",
+    "The self-hosted CI runners are stopped from 23:30 to 08:00 Asia/Jerusalem, Monday to Friday, and from Friday 23:30 to Monday 08:00. A branch pushed while they sleep waits in the GitHub queue, and a job queued for 24 hours is dropped. Renovate therefore creates and updates branches only on weekdays from 08:00 to 20:00, which leaves CI time to finish before the runners stop.",
+    "Third-party updates come once a month, in the first weekdays of the month. Our own packages (Naviteq modules, charts, images, actions and releases) keep the weekday window, so a release still reaches its consumers the same day.",
+    "Vulnerability alerts ignore schedule and the hourly limit by Renovate design; they still open at once."
+  ],
+  "timezone": "Asia/Jerusalem",
+  "schedule": ["* 8-19 1-7 * 1-5"],
+  "updateNotScheduled": false,
+  "automergeSchedule": ["* 8-19 * * 1-5"],
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 5,
+  "lockFileMaintenance": {
+    "schedule": ["* 8-19 1-7 * 1-5"]
+  },
+  "packageRules": [
+    {
+      "description": "Our own packages keep the weekday window and go ahead of third-party updates when a limit holds PRs back.",
+      "matchPackageNames": ["naviteq-ltd/**", "naviteq/**", "**/naviteq/**"],
+      "schedule": ["* 8-19 * * 1-5"],
+      "prPriority": 5
+    }
+  ]
+}
