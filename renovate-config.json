@@ -21,6 +21,11 @@
       "matchPackageNames": ["naviteq-ltd/**", "naviteq/**", "**/naviteq/**"],
       "schedule": ["* 8-19 * * 1-5"],
       "prPriority": 5
+    },
+    {
+      "description": "Freeze: HashiCorp's release signing keys leaked on 2026-12-05, so a signed hashicorp/* release no longer proves where it came from. No provider, CLI or action from hashicorp/* is updated until HashiCorp confirms the keys are rotated. Lifting it replaces this rule with minimumReleaseAge 7 days for the same packages.",
+      "matchPackageNames": ["hashicorp/**", "**/hashicorp/**"],
+      "enabled": false
     }
   ]
 }
